@@ -1,12 +1,14 @@
 from sqlalchemy import Integer, String, ForeignKey, CheckConstraint, Boolean
-from sqlalchemy.orm import DeclarativeBase
-from sqlalchemy.orm import Mapped
-from sqlalchemy.orm import mapped_column
-
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import DateTime, func
 from src.models.statusmanager import StatusManager
 
+from datetime import datetime, timezone
 
-# declarative base class
+
+
+# declarative base class: 
+# Ela serve como classe base para você definir as tabelas do BD como classes Python, conectando seus modelos de dados às tabelas reais e centralizando os metadados do esquema.
 class Database(DeclarativeBase):
     pass
 
@@ -22,7 +24,7 @@ class Task(Database):
     task_id: Mapped[int] = mapped_column(Integer, primary_key=True)
     task: Mapped[str] = mapped_column(String, nullable=False)
     completed: Mapped[str] = mapped_column(String, nullable=False)
-
+    creation_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
     __table_args__ = (
 
