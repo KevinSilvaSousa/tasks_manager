@@ -29,7 +29,6 @@ def search_tasks():
 
 # TASK FIND ROUTE 
 @router.get("/find_task/{id}", response_model=TaskModel)
-
 def find_task(id: int):
     for task in tasks:
         if task.id == id:
